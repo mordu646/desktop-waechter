@@ -1,0 +1,7 @@
+{
+  "uuid": "waechter@mordulab.bid",
+  "name": "Desktop-Wächter",
+  "description": "Not-Aus-Knopf in der oberen Leiste, hält das Fenster des Desktop-Wächters im Vordergrund.",
+  "shell-version": ["51"],
+  "version": 1
+}

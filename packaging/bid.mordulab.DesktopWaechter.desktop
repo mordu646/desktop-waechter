@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Desktop-Wächter
+Comment=Freigabe und Not-Aus für die Desktop-Steuerung
+Exec=desktop-waechter oeffnen
+Icon=security-high
+Categories=Utility;

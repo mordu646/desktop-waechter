@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Desktop-Wächter: oeffnen | doctor | einrichten | entfernen. Kein sudo.
+set -uo pipefail
+HIER="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; PROJEKT="$HIER"
+ID=bid.mordulab.DesktopWaechter; EINHEIT=desktop-waechter.service; UUID='computer-use-linux@avifenesh.dev'
+DESK="$HOME/.local/share/applications/$ID.desktop"; STATE="${XDG_STATE_HOME:-$HOME/.local/state}/desktop-waechter"
+CUL="$PROJEKT/bau/cul/computer-use-linux"; AUFRUF="$HIER/desktop-waechter"; ORT=(--scope local); WO="nur für $PROJEKT"
+# Aus dem RPM: App-Eintrag und Erweiterungen liegen unter /usr, Claude Code bekommt den Eintrag für alle Ordner.
+RPM=0; case "$HIER" in /usr/*) RPM=1; PROJEKT="$HOME"; CUL=/usr/libexec/desktop-waechter/computer-use-linux; AUFRUF=desktop-waechter; ORT=(--scope user); WO="für alle Ordner";; esac
+MK=org.gnome.settings-daemon.plugins.media-keys; KP=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/desktop-waechter/
+TASTE='<Super><Control>Escape'
+WUUID='waechter@mordulab.bid'; WEXT="$HOME/.local/share/gnome-shell/extensions/$WUUID"
+G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; B=$'\e[1m'; N=$'\e[0m'; FEHLER=0
+step() { echo "${B}==> $*${N}"; }; ok() { echo "    ${G}✔${N} $*"; }
+nein() { echo "    ${R}✘${N} $1"; echo "      Lösung: $2"; FEHLER=1; }; warn() { echo "    ${Y}!${N} $*"; }
+[ "$(id -u)" -ne 0 ] || { echo "Bitte nicht als root starten."; exit 1; }
+claude_cli() { command -v claude || find "$HOME/.config/Claude/claude-code" -maxdepth 3 -name claude -type f 2>/dev/null | sort -V | tail -1; }
+liste() { python3 - "$1" "$KP" <<'P'
+import sys
+from gi.repository import Gio
+s=Gio.Settings.new('org.gnome.settings-daemon.plugins.media-keys'); v=s.get_strv('custom-keybindings'); p=sys.argv[2]
+if sys.argv[1]=='an' and p not in v: s.set_strv('custom-keybindings', v+[p])
+if sys.argv[1]=='aus' and p in v: s.set_strv('custom-keybindings', [x for x in v if x!=p])
+if sys.argv[1]=='da': sys.exit(p not in v)
+Gio.Settings.sync()
+P
+}
+
+erw() { python3 - "$1" "${2:-$WUUID}" <<'P'
+import sys
+from gi.repository import Gio
+s=Gio.Settings.new('org.gnome.shell'); v=s.get_strv('enabled-extensions'); u=sys.argv[2]
+n=[x for x in v if x!=u]+([u] if sys.argv[1]=='an' else [])
+if n!=v: s.set_strv('enabled-extensions', n)
+Gio.Settings.sync()
+P
+}
+
+oeffnen() {
+  if systemctl --user -q is-active $EINHEIT; then
+    gdbus call --session --dest $ID --object-path /bid/mordulab/DesktopWaechter --method org.gtk.Application.Activate '{}' >/dev/null 2>&1; return 0
+  fi
+  systemctl --user reset-failed $EINHEIT 2>/dev/null
+  systemd-run --user --quiet --collect --unit=$EINHEIT /usr/bin/python3 "$HIER/waechter.py"
+}
+
+doctor() {
+  step "Pakete"
+  for p in python3-gobject gtk4 libadwaita python3-pillow at-spi2-core libei libxkbcommon xdg-desktop-portal xdg-desktop-portal-gnome libnotify; do
+    rpm -q "$p" >/dev/null 2>&1 && ok "$p" || nein "$p fehlt" "sudo dnf install $p"; done
+  step "Desktop"
+  [ "${XDG_SESSION_TYPE:-}" = wayland ] && ok "Wayland" || nein "Keine Wayland-Sitzung" "Bei der Anmeldung GNOME unter Wayland wählen"
+  v=$(busctl --user get-property org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop org.freedesktop.portal.RemoteDesktop version 2>/dev/null | cut -d' ' -f2)
+  [ "${v:-0}" -ge 2 ] && ok "RemoteDesktop-Portal Version $v" || nein "RemoteDesktop-Portal fehlt oder ist zu alt" "xdg-desktop-portal-gnome installieren, neu anmelden"
+  gnome-extensions info $UUID 2>/dev/null | grep -q ACTIVE && ok "GNOME-Erweiterung aktiv" || nein "GNOME-Erweiterung nicht aktiv" "$AUFRUF einrichten, dann ab- und anmelden"
+  [ -x "$CUL" ] && ok "computer-use-linux vorhanden" || nein "computer-use-linux fehlt" "Paket neu installieren oder packaging/bauen.sh ausführen"
+  step "Wächter"
+  [ -f "$DESK" ] || [ $RPM = 1 ] && ok "App-Eintrag" || nein "App-Eintrag fehlt" "$AUFRUF einrichten"
+  liste da && [ "$(gsettings get $MK.custom-keybinding:$KP command 2>/dev/null)" = "'$HIER/notaus.sh'" ] && ok "Not-Aus-Taste Strg+Super+Escape" || nein "Not-Aus-Taste fehlt" "$AUFRUF einrichten"
+  gnome-extensions info $WUUID 2>/dev/null | grep -q ACTIVE && ok "Not-Aus-Knopf in der oberen Leiste" || nein "Not-Aus-Knopf in der Leiste nicht aktiv" "$AUFRUF einrichten, dann ab- und anmelden"
+  C=$(claude_cli); (cd "$PROJEKT" && "$C" mcp get desktop-waechter 2>/dev/null | grep -q Connected) && ok "In Claude Code eingetragen ($WO)" || nein "In Claude Code nicht verbunden" "$AUFRUF einrichten"
+  [ -e "$STATE/AUS" ] && warn "Not-Aus ist aktiv. Einschalten: App Desktop-Wächter öffnen" || ok "Not-Aus nicht aktiv"
+  return $FEHLER
+}
+
+
+einrichten() {
+  step "Einrichten"
+  mkdir -p "$(dirname "$DESK")"; mkdir -p -m 700 "$STATE"
+  if [ $RPM = 1 ]; then
+    # Reste einer Installation aus dem Projektordner würden die Dateien des Pakets verdecken.
+    rm -f -- "$DESK"; rm -rf -- "$WEXT"
+  else printf '[Desktop Entry]\nType=Application\nName=Desktop-Wächter\nComment=Freigabe und Not-Aus für die Desktop-Steuerung\nExec="%s" oeffnen\nIcon=security-high\nCategories=Utility;\n' "$HIER/desktop-waechter" > "$DESK"; fi
+  gsettings set $MK.custom-keybinding:$KP name 'Desktop-Wächter Not-Aus'
+  gsettings set $MK.custom-keybinding:$KP command "$HIER/notaus.sh"
+  gsettings set $MK.custom-keybinding:$KP binding "$TASTE"; liste an
+  erw an "$UUID"
+  if [ $RPM = 0 ]; then
+    mkdir -p "$WEXT"; cp "$HIER/erweiterung/$WUUID/metadata.json" "$WEXT/"
+    sed "s|@NOTAUS@|$HIER/notaus.sh|" "$HIER/erweiterung/$WUUID/extension.js" > "$WEXT/extension.js"
+  fi; erw an
+  C=$(claude_cli); [ -n "$C" ] || { nein "Claude Code nicht gefunden" "Claude Desktop einmal starten"; return 1; }
+  (cd "$PROJEKT" && { "$C" mcp remove desktop-waechter -s local; "$C" mcp remove desktop-waechter -s user; } >/dev/null 2>&1
+   "$C" mcp add "${ORT[@]}" desktop-waechter -- /usr/bin/python3 "$HIER/mcp_server.py") | head -1
+  ok "Fertig. Einmal ab- und anmelden, dann prüfen mit: $AUFRUF doctor"
+}
+
+entfernen() {
+  step "Entfernen"
+  : > "$STATE/AUS" 2>/dev/null; systemctl --user stop $EINHEIT 2>/dev/null
+  gnome-extensions disable $WUUID 2>/dev/null; erw aus; rm -rf -- "$WEXT"
+  # Nutzt jemand computer-use-linux auch selbst, liegt dessen Erweiterung im eigenen Ordner und bleibt an.
+  [ -d "$HOME/.local/share/gnome-shell/extensions/$UUID" ] || erw aus "$UUID"
+  liste aus; gsettings reset-recursively $MK.custom-keybinding:$KP
+  C=$(claude_cli); [ -n "$C" ] && (cd "$PROJEKT" && "$C" mcp remove desktop-waechter "${ORT[@]}") >/dev/null 2>&1
+  rm -f -- "$DESK"; rm -rf -- "$STATE"
+  if [ $RPM = 1 ]; then ok "Zurückgenommen. Das Paket entfernt: sudo dnf remove desktop-waechter"
+  else
+    ok "Alles zurückgenommen. Den Projektordner kannst du bei Bedarf selbst löschen: $PROJEKT"
+  fi
+  notify-send -a "Desktop-Wächter" "Entfernt" "Claude hat keinen Zugang mehr zur Desktop-Steuerung." 2>/dev/null || true
+}
+
+case "${1:-}" in oeffnen|doctor|einrichten|entfernen) "$1";; *) echo "Aufruf: $0 oeffnen | doctor | einrichten | entfernen"; exit 2;; esac
