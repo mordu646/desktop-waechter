@@ -15,6 +15,8 @@ Lässt Claude Code einzelne Apps auf dem GNOME-Desktop bedienen, aber nur mit de
 
 ### Installieren (Fedora 45, GNOME 51, Wayland)
 
+> Das COPR-Paket gibt es noch nicht, die beiden `dnf`-Befehle funktionieren erst nach der Veröffentlichung. Bis dahin: `packaging/bauen.sh` ausführen und das RPM aus `bau/rpm/RPMS` installieren.
+
 ```bash
 sudo dnf copr enable mordu/desktop-waechter
 sudo dnf install desktop-waechter
@@ -46,6 +48,8 @@ Lets Claude Code operate single apps on the GNOME desktop, but only with your ap
 - Every action is logged in `~/.local/state/desktop-waechter`. For typed text only the length is stored.
 
 ### Install (Fedora 45, GNOME 51, Wayland)
+
+> The COPR package is not available yet, the two `dnf` commands will work once it is published. Until then, run `packaging/bauen.sh` and install the RPM from `bau/rpm/RPMS`.
 
 ```bash
 sudo dnf copr enable mordu/desktop-waechter
