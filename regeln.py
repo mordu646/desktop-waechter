@@ -1,7 +1,7 @@
 """Regeln des Wächters: welche App, wie lange, welche Tasten. Reine Logik ohne GTK, daher gut testbar."""
 import re, time
 
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 WIKI = "https://wiki.mordulab.bid"
 REPO = "https://github.com/mordu646/desktop-waechter"
 

@@ -3,7 +3,7 @@
 %global cul_uuid computer-use-linux@avifenesh.dev
 
 Name:           desktop-waechter
-Version:        0.2.2
+Version:        0.2.3
 Release:        1%{?dist}
 Summary:        Approval gate and emergency stop for AI control of the GNOME desktop
 # desktop-waechter and computer-use-linux are MIT, the rest are Rust packages
@@ -76,5 +76,5 @@ python3 tests/test_regeln.py
 %{_datadir}/gnome-shell/extensions/%{cul_uuid}/
 
 %changelog
-* Thu Dec 24 2026 mordu <https://wiki.mordulab.bid> - 0.2.2-1
+* Thu Dec 24 2026 mordu <https://wiki.mordulab.bid> - 0.2.3-1
 - First public release.

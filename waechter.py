@@ -343,7 +343,8 @@ class App(Adw.Application):
             website=regeln.WIKI, issue_url=regeln.REPO + "/issues", copyright="© 2026 mordu", license_type=Gtk.License.MIT_X11)
         d.add_link("Quellcode und Anleitung (GitHub)", regeln.REPO)
         d.add_legal_section("computer-use-linux", "© 2026 Avi Fenesh\nhttps://github.com/agent-sh/computer-use-linux", Gtk.License.MIT_X11, None)
-        d.present(self.w)
+        d.present(None)      # eigenes Fenster, im kleinen Wächter wäre es abgeschnitten und läge über dem Not-Aus
+        if isinstance(d.get_root(), Gtk.Window): d.get_root().set_transient_for(self.w)
 
     def log_oeffnen(self): Gio.AppInfo.launch_default_for_uri((STATE / "protokoll").as_uri(), None)
 
