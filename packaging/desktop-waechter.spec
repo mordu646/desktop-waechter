@@ -67,7 +67,7 @@ python3 tests/test_regeln.py
 
 %files
 %license LICENSE packaging/LICENSE.computer-use-linux computer-use-linux-%{cul_version}/LICENSES.crates
-%doc README.md
+%doc README.md README.de.md
 %{_bindir}/desktop-waechter
 %{_datadir}/%{name}/
 %{_libexecdir}/%{name}/

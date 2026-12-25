@@ -1,0 +1,98 @@
+# Desktop-Wächter für Fedora
+
+Der **Desktop-Wächter** lässt Claude Code einzelne Apps auf dem GNOME-Desktop bedienen, aber nur mit deiner Freigabe. Ein Not-Aus nimmt Claude jederzeit das Steuer ab, auch ohne dass Claude dabei mithilft.
+
+🇬🇧 [English version](README.md) · 📖 [Wiki](https://wiki.mordulab.bid)
+
+> **Beta. Inoffizielles Community-Projekt**, nicht von Anthropic. Claude ist eine Marke von Anthropic.
+> **Der Wächter schützt vor Versehen. Er ist kein Käfig.** Lies bitte zuerst, [was er nicht kann](#was-er-nicht-kann).
+
+## Installation
+
+Für Fedora 45 mit GNOME 51 unter Wayland. Außerdem brauchst du Claude Code.
+
+Das COPR-Paket gibt es noch nicht. Bis dahin baust du das RPM selbst:
+
+```bash
+sudo dnf install git rpm-build cargo rust gcc desktop-file-utils python3
+git clone https://github.com/mordu646/desktop-waechter.git
+cd desktop-waechter
+packaging/bauen.sh
+sudo dnf install bau/rpm/RPMS/*/desktop-waechter-[0-9]*.rpm
+```
+
+Danach richtest du ihn ein:
+
+```bash
+desktop-waechter einrichten
+```
+
+Melde dich einmal ab und wieder an und prüfe dann mit `desktop-waechter doctor`, ob alles passt.
+
+## Benutzung
+
+Du gibst jede App einzeln frei, für 10 Minuten. Danach fragt der Wächter neu. Auch GNOME fragt jedes Mal selbst. Terminals, Dateiverwaltung, Einstellungen, Browser und Passwort-Apps sind fest gesperrt.
+
+| Not-Aus | Was passiert |
+|---|---|
+| <kbd>Strg</kbd>+<kbd>Super</kbd>+<kbd>Escape</kbd> | Nimmt Claude sofort das Steuer ab |
+| Roter Knopf in der oberen Leiste | Dasselbe |
+| Knopf **NOT-AUS** im Fenster | Dasselbe |
+| <kbd>Strg</kbd>+<kbd>Super</kbd>+<kbd>Escape</kbd> nach etwa einer Sekunde noch einmal | Beendet zusätzlich Claude Desktop |
+
+Danach bleibt die Steuerung gesperrt, bis du im Fenster auf **Wieder einschalten** klickst.
+
+### Protokoll
+
+Alle Aktionen stehen unter `~/.local/state/desktop-waechter`. Bei getipptem Text wird nur die Zeichenzahl gespeichert.
+
+### Im Terminal
+
+```bash
+desktop-waechter oeffnen      # Fenster öffnen
+desktop-waechter doctor       # Einrichtung prüfen
+desktop-waechter einrichten   # einrichten
+desktop-waechter entfernen    # Einrichtung zurücknehmen
+```
+
+## Was er nicht kann
+
+- **Terminalzugriff hebelt ihn aus.** Ein Programm mit Terminalzugriff, auch Claude Code selbst, kann ihn umgehen, die Taste umbelegen oder die Dialoge bestätigen. Erlaube Befehle in Claude Code deshalb nicht pauschal.
+- **Freigegeben heißt freigegeben.** In einer freigegebenen App kann Claude alles tun, auch speichern und löschen.
+- **Bilder und Texte verlassen den Rechner.** Inhalte aus freigegebenen Fenstern gehen zur Auswertung an Anthropic.
+- **Die Sperrliste arbeitet mit App-Namen.** Eine unbekannte Passwort-App kann durchrutschen.
+- **Ein Absturz ist ungeklärt.** Die GNOME Shell ist einmal abgestürzt, direkt nachdem eine frühe Version des Wächters hart beendet wurde. Die Ursache ist offen, der Not-Aus arbeitet seitdem anders.
+- **Nicht getestet:** echte zweite Monitore und Flatpak-Apps.
+
+Wer echte Trennung braucht, lässt Claude in einem eigenen Benutzerkonto oder einer virtuellen Maschine laufen.
+
+## Entfernen
+
+```bash
+desktop-waechter entfernen
+sudo dnf remove desktop-waechter
+```
+
+Der erste Befehl löscht auch das Protokoll.
+
+## Hilfe bei Problemen
+
+**Etwas funktioniert nicht.** Starte `desktop-waechter doctor`. Der Befehl prüft Pakete, Desktop und Einrichtung und nennt zu jedem Problem eine Lösung.
+
+**Etwas anderes?** Melde es gern als [Issue](https://github.com/mordu646/desktop-waechter/issues), am besten mit der Ausgabe von `desktop-waechter doctor`.
+
+<details>
+<summary><b>Für Entwickler</b></summary>
+
+- `python3 tests/test_regeln.py`: prüft die Regeln, ohne Desktop
+- `tests/getrennt.sh`: kompletter Test in einer versteckten zweiten GNOME-Sitzung mit zwei virtuellen Monitoren
+- `packaging/bauen.sh`: baut Quellpaket und RPM in `bau/rpm`
+
+</details>
+
+## Lizenz
+
+[MIT](LICENSE) © mordu. Enthält [computer-use-linux](https://github.com/agent-sh/computer-use-linux) (MIT, © Avi Fenesh) für Fensterliste, Fensterbilder und dessen GNOME-Erweiterung. Die Lizenztexte aller einkompilierten Pakete liegen dem RPM bei.
+
+---
+by **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)
