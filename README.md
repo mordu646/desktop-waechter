@@ -6,7 +6,7 @@
 
 **Desktop-Wächter** ("desktop guard") lets Claude Code operate single apps on the GNOME desktop, but only with your approval. An emergency stop takes control away at any time, even without Claude's help.
 
-🇩🇪 [Deutsche Version](README.de.md) · 📖 [Wiki](https://wiki.mordulab.bid)
+🇩🇪 [Deutsche Version](README.de.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/desktop-waechter/)
 
 > **Beta. Unofficial community project**, not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
 > **It protects against accidents. It is not a sandbox.** Please read [what it does not do](#what-it-does-not-do) first.
@@ -18,16 +18,11 @@
 
 ## Install
 
-For Fedora 45 with GNOME 51 on Wayland. You also need Claude Code.
-
-The COPR package is not available yet. Until then, build the RPM yourself:
+For Fedora 45 (x86_64) with GNOME 51 on Wayland. You also need Claude Code.
 
 ```bash
-sudo dnf install git rpm-build cargo rust gcc desktop-file-utils python3
-git clone https://github.com/mordu646/desktop-waechter.git
-cd desktop-waechter
-packaging/bauen.sh
-sudo dnf install bau/rpm/RPMS/*/desktop-waechter-[0-9]*.rpm
+sudo dnf copr enable mordu/desktop-waechter
+sudo dnf install desktop-waechter
 ```
 
 Then set it up:
@@ -103,7 +98,7 @@ The first command also deletes the log.
 
 - `python3 tests/test_regeln.py`: tests the rules, no desktop needed
 - `tests/getrennt.sh`: full test in a hidden second GNOME session with two virtual monitors, with `PROBE=flaechen` for unknown apps, workspaces and Flatpak
-- `packaging/bauen.sh`: builds the source package and the RPM in `bau/rpm`
+- `packaging/bauen.sh`: builds the source package and the RPM in `bau/rpm`. Needs `git rpm-build cargo rust gcc desktop-file-utils`
 
 </details>
 
