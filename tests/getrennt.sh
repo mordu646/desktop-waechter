@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Startet eine unsichtbare zweite GNOME-Sitzung mit zwei Bildschirmen und testet dort den ganzen Weg.
+# Mit PROBE=flaechen: unbekannte Apps, Arbeitsflächen, verdeckte Fenster und Flatpak.
 # 20 Sekunden statt 10 Minuten Freigabe, damit auch das Nachfragen geprüft wird. Berührt den echten Desktop nicht. Aufruf: tests/getrennt.sh [SKALIERUNG_1 SKALIERUNG_2]
 set -u
 export B="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)" S1="${1:-1.0}" S2="${2:-1.0}"
@@ -26,13 +27,13 @@ gnome-shell --headless --wayland --no-x11 --virtual-monitor 1920x1200 --virtual-
 sleep 5; gdctl set -L -M Meta-0 --primary --scale "$S1" -x 0 -y 0 -L -M Meta-1 --scale "$S2" --right-of Meta-0 || echo "gdctl fehlgeschlagen"
 export WAYLAND_DISPLAY=wayland-probe GDK_BACKEND=wayland GSK_RENDERER=cairo GTK_A11Y=atspi
 python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import regeln, waechter; regeln.Freigaben.__init__.__defaults__ = (20, *regeln.Freigaben.__init__.__defaults__[1:]); waechter.App().run([])' "$B" > "$D/waechter.log" 2>&1 & V=$!
-sleep 1.5; timeout 60 python3 "$B/tests/getrennt.py"; E=$?
+sleep 1.5; timeout 150 python3 "$B/tests/${PROBE:-getrennt}.py"; E=$?
 kill -0 $G 2>/dev/null && echo "ok     GNOME Shell läuft noch" || { echo "FEHLER GNOME Shell ist weg"; E=1; }
 grep -E 'Traceback|Error' "$D/waechter.log" | head -5
 kill $V $G; wait $G 2>/dev/null; kill $W $P $R $A 2>/dev/null; exit $E
 L
 env -u WAYLAND_DISPLAY -u DISPLAY -u AT_SPI_BUS_ADDRESS XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_TYPE=wayland XDG_DATA_HOME="$D/data" XDG_CONFIG_HOME="$D/config" \
-  XDG_CACHE_HOME="$D/cache" XDG_STATE_HOME="$D/state" XDG_RUNTIME_DIR="$D/run" timeout -k 5 100 dbus-run-session bash "$D/lauf.sh" 2>"$D/fehler.log"; E=$?
+  XDG_CACHE_HOME="$D/cache" XDG_STATE_HOME="$D/state" XDG_RUNTIME_DIR="$D/run" timeout -k 5 175 dbus-run-session bash "$D/lauf.sh" 2>"$D/fehler.log"; E=$?
 fusermount3 -u "$D/run/doc" 2>/dev/null
 [ -n "${BEHALTEN:-}" ] && echo "Protokolle: $D" || rm -rf -- "$D"
 exit $E

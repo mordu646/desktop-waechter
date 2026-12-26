@@ -153,10 +153,14 @@ class Ei:
         self.L.ei_device_stop_emulating(d); self.L.ei_dispatch(self.ei)
 
     def move(self, x, y):
+        g, vx, vy = self.geteilt(x, y)
+        self.do(ABS, lambda d: self.L.ei_device_pointer_motion_absolute(d, x + vx, y + vy), geraet=g); time.sleep(.05)
+
+    def geteilt(self, x, y):
+        """Zeigergerät und Verschiebung für diesen Punkt. Liegt er auf keinem geteilten Bildschirm, wird abgelehnt."""
         self.pump()
         for g, (px, py, b, h), (vx, vy) in self.flaechen():
-            if px <= x < px + b and py <= y < py + h:
-                self.do(ABS, lambda d: self.L.ei_device_pointer_motion_absolute(d, x + vx, y + vy), geraet=g); time.sleep(.05); return
+            if px <= x < px + b and py <= y < py + h: return g, vx, vy
         raise ValueError("Der Punkt liegt auf keinem freigegebenen Bildschirm. Der Nutzer müsste im GNOME-Dialog auch diesen Bildschirm teilen.")
 
     def click(self, taste=0x110):

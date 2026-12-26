@@ -27,4 +27,26 @@ class T(unittest.TestCase):
         with self.assertRaises(ValueError): r.bild_zu_desktop(1400, 5, (1400, 837), b)
     def test_rahmen(self):
         b = dict(x=10, y=10, width=100, height=50); self.assertTrue(r.im_rahmen(10, 10, b)); self.assertTrue(r.im_rahmen(8, 20, b)); self.assertFalse(r.im_rahmen(120, 20, b))
+
+class Einstufung(unittest.TestCase):
+    def i(self, name="X", k=(), worte=(), web=False, quelle="System"): return dict(name=name, kategorien=list(k), worte=list(worte), web=web, quelle=quelle)
+    def test_sperre_nach_angaben(self):
+        for i in (self.i(k=["TerminalEmulator"]), self.i(k=["WebBrowser"]), self.i(k=["FileManager"]), self.i(web=True), self.i("Mein Kennwortsafe"), self.i(worte=["2FA"])):
+            self.assertIsNotNone(r.sperrgrund("com.example.Fremd", i), i)
+        for i in (None, self.i("Malen", ["Graphics"]), self.i("Spiele", ["Game", "PackageManager"])): self.assertIsNone(r.sperrgrund("com.example.Fremd", i), i)
+        f = r.Freigaben(info=lambda a: self.i(k=["WebBrowser"]))
+        with self.assertRaises(PermissionError): f.erteilen("com.example.Fremd")
+        self.assertEqual(f.status("com.example.Fremd"), "gesperrt"); self.assertIsNotNone(r.sperrgrund("org.gnome.DiskUtility"))
+    def test_bekannt(self):
+        self.assertTrue(r.bekannt("org.gnome.Calculator", self.i())); self.assertTrue(r.bekannt("org.libreoffice.LibreOffice.writer", self.i(quelle="Flatpak")))
+        self.assertFalse(r.bekannt("org.gnome.Calculator", self.i(quelle="Benutzerordner"))); self.assertFalse(r.bekannt("org.gnome.Calculator", None))
+        self.assertFalse(r.bekannt("evil.org.gnome.Calculator", self.i())); self.assertFalse(r.bekannt("com.example.Fremd", self.i()))
+        self.assertIn("enthält oft ein eigenes Terminal", r.risiken(self.i(k=["IDE"])))
+    def test_verdeckt(self):
+        w = lambda n, x: dict(window_id=n, bounds=dict(x=x, y=0, width=100, height=100), hidden=False, on_active_workspace=True)
+        L = [w(1, 0), w(2, 50), w(3, 200)]
+        self.assertEqual(r.verdeckt_von(L, 1, 60, 10)["window_id"], 2); self.assertIsNone(r.verdeckt_von(L, 1, 10, 10)); self.assertIsNone(r.verdeckt_von(L, 2, 60, 10))
+        L[1]["on_active_workspace"] = False; self.assertIsNone(r.verdeckt_von(L, 1, 60, 10))
+
+
 unittest.main()

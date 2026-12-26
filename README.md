@@ -44,6 +44,10 @@ The interface is in German only.
 
 You approve each app for 10 minutes, then you are asked again. GNOME asks every time as well. Terminals, file managers, settings, browsers and password apps are always blocked.
 
+For apps it does not know, the window shows a clear warning first, and you have to tick a box before you can allow them.
+
+If the app is on another workspace, you are asked before Claude switches there. When the task is done, you are taken back.
+
 | Emergency stop | What it does |
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>Super</kbd>+<kbd>Escape</kbd> | Takes control away from Claude immediately |
@@ -71,9 +75,11 @@ desktop-waechter entfernen    # undo the setup
 - **Terminal access defeats it.** A program with terminal access, including Claude Code itself, can bypass it, change the shortcut or confirm the dialogs. Do not allow commands in Claude Code across the board.
 - **Approved means approved.** Inside an approved app Claude can do anything, including saving and deleting.
 - **Images and texts leave your computer.** Content from approved windows is sent to Anthropic for processing.
-- **The block list works by app name.** An unknown password app may slip through.
-- **One crash is unexplained.** GNOME Shell crashed once, right after an early version of this tool was killed. The cause is unknown; the emergency stop has worked differently since then.
-- **Not tested:** physical second monitors and Flatpak apps.
+- **The block list has limits.** It checks the name of an app and what the app says about itself. A program that hides what it is only triggers the warning.
+- **One character can slip.** If you switch windows with the mouse or a gesture while Claude is typing, a single character may land in your window. Then typing stops. While you hold Super, Ctrl or Alt, Claude does not type.
+- **Notifications are not covered.** A notification on top of an approved window can show up in the image or catch a click.
+- **One crash is unexplained.** GNOME Shell crashed once, right after an early version of this tool was killed, while the dash was removing its icon. A dock extension was active that changes this part of GNOME, but it is not proven to be the cause. The emergency stop has worked differently since then.
+- **Not tested:** physical second monitors. Flatpak apps were tested with a small test app only.
 
 If you need real isolation, run Claude in its own user account or a virtual machine.
 
@@ -96,7 +102,7 @@ The first command also deletes the log.
 <summary><b>For developers</b></summary>
 
 - `python3 tests/test_regeln.py`: tests the rules, no desktop needed
-- `tests/getrennt.sh`: full test in a hidden second GNOME session with two virtual monitors
+- `tests/getrennt.sh`: full test in a hidden second GNOME session with two virtual monitors, with `PROBE=flaechen` for unknown apps, workspaces and Flatpak
 - `packaging/bauen.sh`: builds the source package and the RPM in `bau/rpm`
 
 </details>

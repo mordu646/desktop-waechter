@@ -42,6 +42,10 @@ Melde dich einmal ab und wieder an und prüfe dann mit `desktop-waechter doctor`
 
 Du gibst jede App einzeln frei, für 10 Minuten. Danach fragt der Wächter neu. Auch GNOME fragt jedes Mal selbst. Terminals, Dateiverwaltung, Einstellungen, Browser und Passwort-Apps sind fest gesperrt.
 
+Bei Apps, die der Wächter nicht kennt, warnt er zuerst deutlich. Erlauben kannst du sie erst, wenn du ein Kästchen angekreuzt hast.
+
+Liegt die App auf einer anderen Arbeitsfläche, fragt der Wächter, bevor Claude dorthin wechselt. Nach der Aufgabe landest du wieder auf deiner.
+
 | Not-Aus | Was passiert |
 |---|---|
 | <kbd>Strg</kbd>+<kbd>Super</kbd>+<kbd>Escape</kbd> | Nimmt Claude sofort das Steuer ab |
@@ -69,9 +73,11 @@ desktop-waechter entfernen    # Einrichtung zurücknehmen
 - **Terminalzugriff hebelt ihn aus.** Ein Programm mit Terminalzugriff, auch Claude Code selbst, kann ihn umgehen, die Taste umbelegen oder die Dialoge bestätigen. Erlaube Befehle in Claude Code deshalb nicht pauschal.
 - **Freigegeben heißt freigegeben.** In einer freigegebenen App kann Claude alles tun, auch speichern und löschen.
 - **Bilder und Texte verlassen den Rechner.** Inhalte aus freigegebenen Fenstern gehen zur Auswertung an Anthropic.
-- **Die Sperrliste arbeitet mit App-Namen.** Eine unbekannte Passwort-App kann durchrutschen.
-- **Ein Absturz ist ungeklärt.** Die GNOME Shell ist einmal abgestürzt, direkt nachdem eine frühe Version des Wächters hart beendet wurde. Die Ursache ist offen, der Not-Aus arbeitet seitdem anders.
-- **Nicht getestet:** echte zweite Monitore und Flatpak-Apps.
+- **Die Sperrliste hat Grenzen.** Sie prüft den Namen einer App und was die App über sich selbst angibt. Ein Programm, das sich tarnt, löst nur die Warnung aus.
+- **Ein Zeichen kann verrutschen.** Wechselst du mit Maus oder Geste das Fenster, während Claude tippt, kann ein einzelnes Zeichen bei dir landen. Danach bricht das Tippen ab. Solange du Super, Strg oder Alt hältst, tippt Claude nicht.
+- **Mitteilungen sind nicht abgedeckt.** Eine Mitteilung über einem freigegebenen Fenster kann im Bild erscheinen oder einen Klick abbekommen.
+- **Ein Absturz ist ungeklärt.** Die GNOME Shell ist einmal abgestürzt, direkt nachdem eine frühe Version des Wächters hart beendet wurde, und zwar beim Entfernen seines Symbols aus dem Dash. Dabei lief eine Dock-Erweiterung, die diesen Teil von GNOME verändert. Dass sie die Ursache war, ist nicht belegt. Der Not-Aus arbeitet seitdem anders.
+- **Nicht getestet:** echte zweite Monitore. Flatpak ist nur mit einer kleinen Test-App geprüft.
 
 Wer echte Trennung braucht, lässt Claude in einem eigenen Benutzerkonto oder einer virtuellen Maschine laufen.
 
@@ -94,7 +100,7 @@ Der erste Befehl löscht auch das Protokoll.
 <summary><b>Für Entwickler</b></summary>
 
 - `python3 tests/test_regeln.py`: prüft die Regeln, ohne Desktop
-- `tests/getrennt.sh`: kompletter Test in einer versteckten zweiten GNOME-Sitzung mit zwei virtuellen Monitoren
+- `tests/getrennt.sh`: kompletter Test in einer versteckten zweiten GNOME-Sitzung mit zwei virtuellen Monitoren, mit `PROBE=flaechen` für unbekannte Apps, Arbeitsflächen und Flatpak
 - `packaging/bauen.sh`: baut Quellpaket und RPM in `bau/rpm`
 
 </details>

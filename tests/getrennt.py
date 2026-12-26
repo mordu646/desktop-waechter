@@ -21,12 +21,21 @@ def finden(app, rolle, name):
                 if rolle in x.get_role_name() and x.get_name() == name and x.get_action_iface(): yield x
 ERG, MENSCH = [], {"ja": True, "schirme": 2, "fragen": []}
 def pruef(was, ok, info=""): ERG.append(bool(ok)); print("ok    " if ok else "FEHLER", was, "" if ok else str(info)[:300], flush=True)
+def mausklick(titel, x):
+    """Klick mit einer virtuellen Maus der Shell. GTK meldet Elemente im Dialog um dessen Innenabstand (24, 32) versetzt."""
+    e = x.get_component_iface().get_extents(Atspi.CoordType.WINDOW)
+    ev(f"""(() => {{ const {{Clutter, GLib}} = imports.gi; const r = global.get_window_actors().map(a=>a.meta_window).find(w=>w.get_title()=='{titel}').get_frame_rect(), t = GLib.get_monotonic_time();
+        globalThis._maus ??= global.stage.context.get_backend().get_default_seat().create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
+        _maus.notify_absolute_motion(t, r.x + {e.x + 24 + 10}, r.y + {e.y + 32 + 14}); _maus.notify_button(t + 1000, 1, 1); _maus.notify_button(t + 2000, 1, 0); }})()""")
 def mensch():
     """Rolle des Nutzers: Dialoge des Wächters und von GNOME beantworten."""
     while True:
         time.sleep(.25)
         try:
             if MENSCH["ja"]:
+                if MENSCH.get("haken", True):
+                    for x in finden("", "check box", "Ich kenne diese App und will das"):
+                        if not x.get_state_set().contains(Atspi.StateType.CHECKED): mausklick("Desktop-Wächter", x); time.sleep(.5)
                 for x in finden("", "button", "10 Minuten erlauben"): MENSCH["fragen"].append(time.monotonic()); x.get_action_iface().do_action(0); time.sleep(.5)
             z = [x for x in finden("xdg-desktop-portal-gnome", "switch", "Fernzugriff zulassen")]
             if z:
@@ -62,7 +71,7 @@ for i in (1, 0):
     ok, t = c("click", window_id=w, x=int(56 / 360 * g[0]), y=int(402 / 616 * g[1])); time.sleep(.4); pruef(f"Bildschirm {i + 1}: Klick nach Bild {g}", ok and not anzeige().strip(), t + anzeige())
     ok, t = c("type_text", window_id=w, text="3*5"); c("press_key", window_id=w, key="Return"); time.sleep(.4); pruef(f"Bildschirm {i + 1}: Tippen", ok and "15" in anzeige(), t + anzeige())
 ok, t = c("click_element", window_id=w, ref="0.0.9"); pruef("Unbekanntes Element abgelehnt", not ok, t)
-schieben("Calculator", 20, 60); r = next(e["ref"] for e in elemente() if e["name"] == "Rücktaste"); ok, t = c("click_element", window_id=w, ref=r); pruef("Klick auf den Wächter abgelehnt", not ok and "Wächter" in t, t)
+schieben("Calculator", 20, 60); c("screenshot", window_id=w); ok, t = c("click", window_id=w, x=60, y=300); pruef("Klick auf den Wächter abgelehnt", not ok and "Wächter" in t, t)
 schieben("Calculator", 600, 60)
 L = json.loads(c("list_windows")[1]); wid = next(x["window_id"] for x in L if "Waechter" in x["app"]); ok, t = c("read_elements", window_id=wid); pruef("Wächter nicht lesbar", not ok and "gesperrt" in t, t)
 # Ablauf der Freigabe

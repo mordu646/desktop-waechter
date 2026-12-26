@@ -3,7 +3,7 @@
 %global cul_uuid computer-use-linux@avifenesh.dev
 
 Name:           desktop-waechter
-Version:        0.2.4
+Version:        0.3.0
 Release:        1%{?dist}
 Summary:        Approval gate and emergency stop for AI control of the GNOME desktop
 # desktop-waechter and computer-use-linux are MIT, the rest are Rust packages
@@ -79,6 +79,12 @@ python3 tests/test_regeln.py
 %{_datadir}/gnome-shell/extensions/%{cul_uuid}/
 
 %changelog
+* Sat Dec 26 2026 mordu <https://wiki.mordulab.bid> - 0.3.0-1
+- Warn before unknown apps and block apps by what they declare about themselves.
+- Ask before switching to another workspace and return afterwards.
+- Never click windows that cover the approved one, and cover them in images.
+- Press buttons directly instead of by position. Read elements of Flatpak apps.
+
 * Sat Dec 26 2026 mordu <https://wiki.mordulab.bid> - 0.2.4-1
 - Add an application icon.
 
