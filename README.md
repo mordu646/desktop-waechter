@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="data/bid.mordulab.DesktopWaechter.svg" width="96" alt="Desktop-Wächter icon">
+</p>
+
 # Desktop-Wächter for Fedora
 
 **Desktop-Wächter** ("desktop guard") lets Claude Code operate single apps on the GNOME desktop, but only with your approval. An emergency stop takes control away at any time, even without Claude's help.
@@ -6,6 +10,11 @@
 
 > **Beta. Unofficial community project**, not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
 > **It protects against accidents. It is not a sandbox.** Please read [what it does not do](#what-it-does-not-do) first.
+
+<p align="center">
+  <img src="docs/screenshots/approval.png" width="320" alt="Desktop-Wächter asking whether Claude may control the calculator for 10 minutes">
+  <img src="docs/screenshots/main.png" width="320" alt="Desktop-Wächter while Claude is allowed to use the calculator, with the emergency stop button">
+</p>
 
 ## Install
 

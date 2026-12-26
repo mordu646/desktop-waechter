@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="data/bid.mordulab.DesktopWaechter.svg" width="96" alt="Symbol des Desktop-Wächters">
+</p>
+
 # Desktop-Wächter für Fedora
 
 Der **Desktop-Wächter** lässt Claude Code einzelne Apps auf dem GNOME-Desktop bedienen, aber nur mit deiner Freigabe. Ein Not-Aus nimmt Claude jederzeit das Steuer ab, auch ohne dass Claude dabei mithilft.
@@ -6,6 +10,11 @@ Der **Desktop-Wächter** lässt Claude Code einzelne Apps auf dem GNOME-Desktop 
 
 > **Beta. Inoffizielles Community-Projekt**, nicht von Anthropic. Claude ist eine Marke von Anthropic.
 > **Der Wächter schützt vor Versehen. Er ist kein Käfig.** Lies bitte zuerst, [was er nicht kann](#was-er-nicht-kann).
+
+<p align="center">
+  <img src="docs/screenshots/approval.png" width="320" alt="Desktop-Wächter fragt, ob Claude den Taschenrechner 10 Minuten steuern darf">
+  <img src="docs/screenshots/main.png" width="320" alt="Desktop-Wächter, während Claude den Taschenrechner bedienen darf, mit dem Knopf NOT-AUS">
+</p>
 
 ## Installation
 

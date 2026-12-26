@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Schild mit Mauszeiger und rotem Not-Aus, eigene Zeichnung. -->
+  <defs>
+    <linearGradient id="schild" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62a0ea"/>
+      <stop offset="1" stop-color="#1a5fb4"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 7C76 15 92 20 110 20V60C110 90 91 110 64 121C37 110 18 90 18 60V20C36 20 52 15 64 7Z" fill="#134683"/>
+  <path d="M64 16C76 23 89 27 102 28V60C102 85 87 102 64 112C41 102 26 85 26 60V28C39 27 52 23 64 16Z" fill="url(#schild)"/>
+  <path d="M44 32V80L55 70L62 86L71 82L64 66H79Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="96" cy="96" r="26" fill="#fff"/>
+  <circle cx="96" cy="96" r="21" fill="#e01b24"/>
+  <rect x="87" y="87" width="18" height="18" rx="3" fill="#fff"/>
+</svg>

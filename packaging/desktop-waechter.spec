@@ -23,6 +23,7 @@ Requires:       python3
 Requires:       python3-gobject
 Requires:       python3-pillow
 Requires:       gtk4
+Requires:       hicolor-icon-theme
 Requires:       libadwaita
 Requires:       at-spi2-core
 Requires:       libei
@@ -60,6 +61,7 @@ cp -pr erweiterung/%{uuid} %{buildroot}%{_datadir}/gnome-shell/extensions/
 cp -pr computer-use-linux-%{cul_version}/gnome-shell-extension/%{cul_uuid} %{buildroot}%{_datadir}/gnome-shell/extensions/
 install -d %{buildroot}%{_bindir}
 ln -s ../share/%{name}/desktop-waechter %{buildroot}%{_bindir}/desktop-waechter
+install -Dpm 0644 data/bid.mordulab.DesktopWaechter.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/bid.mordulab.DesktopWaechter.svg
 desktop-file-install --dir %{buildroot}%{_datadir}/applications packaging/bid.mordulab.DesktopWaechter.desktop
 
 %check
@@ -72,6 +74,7 @@ python3 tests/test_regeln.py
 %{_datadir}/%{name}/
 %{_libexecdir}/%{name}/
 %{_datadir}/applications/bid.mordulab.DesktopWaechter.desktop
+%{_datadir}/icons/hicolor/scalable/apps/bid.mordulab.DesktopWaechter.svg
 %{_datadir}/gnome-shell/extensions/%{uuid}/
 %{_datadir}/gnome-shell/extensions/%{cul_uuid}/
 

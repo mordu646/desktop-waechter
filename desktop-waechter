@@ -70,7 +70,7 @@ einrichten() {
   if [ $RPM = 1 ]; then
     # Reste einer Installation aus dem Projektordner würden die Dateien des Pakets verdecken.
     rm -f -- "$DESK"; rm -rf -- "$WEXT"
-  else printf '[Desktop Entry]\nType=Application\nName=Desktop-Wächter\nComment=Freigabe und Not-Aus für die Desktop-Steuerung\nExec="%s" oeffnen\nIcon=security-high\nCategories=Utility;\n' "$HIER/desktop-waechter" > "$DESK"; fi
+  else printf '[Desktop Entry]\nType=Application\nName=Desktop-Wächter\nComment=Freigabe und Not-Aus für die Desktop-Steuerung\nExec="%s" oeffnen\nIcon=%s\nCategories=Utility;\n' "$HIER/desktop-waechter" "$HIER/data/bid.mordulab.DesktopWaechter.svg" > "$DESK"; fi
   gsettings set $MK.custom-keybinding:$KP name 'Desktop-Wächter Not-Aus'
   gsettings set $MK.custom-keybinding:$KP command "$HIER/notaus.sh"
   gsettings set $MK.custom-keybinding:$KP binding "$TASTE"; liste an

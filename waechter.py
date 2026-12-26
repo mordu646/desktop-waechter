@@ -268,6 +268,7 @@ class App(Adw.Application):
         self.st = Steuerung(self); self.abgelaufen_seit = None
         self.w = Adw.ApplicationWindow(application=self, title="Desktop-Wächter", default_width=400, default_height=420)
         self.w.connect("close-request", self.beenden)
+        Gtk.IconTheme.get_for_display(self.w.get_display()).add_search_path(str(HIER / "data"))   # ohne Paket, aus dem Projektordner
         b = Gtk.Box(orientation=1, spacing=14, margin_top=18, margin_bottom=18, margin_start=18, margin_end=18)
         self.lage = Gtk.Label(css_classes=["title-2"], wrap=True)
         self.apps = Adw.PreferencesGroup(title="Freigaben"); self.zeilen = {}
@@ -338,7 +339,7 @@ class App(Adw.Application):
         self.st.schliessen(); protokoll("wächter beendet"); SOCKET.unlink(missing_ok=True); self.quit(); return False
 
     def info(self):
-        d = Adw.AboutDialog(application_name="Desktop-Wächter", application_icon="security-high", version=regeln.VERSION, developer_name="mordu",
+        d = Adw.AboutDialog(application_name="Desktop-Wächter", application_icon="bid.mordulab.DesktopWaechter", version=regeln.VERSION, developer_name="mordu",
             comments="Freigabe und Not-Aus, wenn Claude Code einzelne Apps auf dem GNOME-Desktop bedient.\n\nInoffizielles Projekt, nicht von Anthropic. Der Wächter schützt vor Versehen, er ist kein Käfig.",
             website=regeln.WIKI, issue_url=regeln.REPO + "/issues", copyright="© 2026 mordu", license_type=Gtk.License.MIT_X11)
         d.add_link("Quellcode und Anleitung (GitHub)", regeln.REPO)
