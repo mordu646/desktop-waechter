@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>bid.mordulab.DesktopWaechter</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>Desktop-Wächter</name>
+  <summary>Approve and stop AI control of your apps</summary>
+  <summary xml:lang="de">Freigabe und Not-Aus für die Desktop-Steuerung</summary>
+  <developer id="bid.mordulab">
+    <name>mordu</name>
+  </developer>
+
+  <description>
+    <p>Desktop-Wächter lets Claude Code operate single apps on the GNOME desktop, but only with your approval. You approve each app for 10 minutes, then you are asked again. Terminals, file managers, settings, browsers and password apps are always blocked.</p>
+    <p xml:lang="de">Der Desktop-Wächter lässt Claude Code einzelne Apps auf dem GNOME-Desktop bedienen, aber nur mit deiner Freigabe. Jede App gibst du für 10 Minuten frei, danach wirst du erneut gefragt. Terminals, Dateimanager, Einstellungen, Browser und Passwort-Apps sind immer gesperrt.</p>
+    <p>An emergency stop takes control away at any time, even without Claude's help: with Ctrl+Super+Escape, the button in the top bar or the button in the window.</p>
+    <p xml:lang="de">Ein Not-Aus nimmt die Steuerung jederzeit weg, auch ohne Mithilfe von Claude: mit Strg+Super+Escape, dem Knopf in der oberen Leiste oder dem Knopf im Fenster.</p>
+    <p>It protects against accidents and is not a sandbox: programs with terminal access can bypass it. Content from approved windows is sent to Anthropic for processing. The interface is in German only. After installing, run “desktop-waechter einrichten” once in a terminal.</p>
+    <p xml:lang="de">Er schützt vor Versehen und ist kein Käfig: Programme mit Terminal-Zugriff können ihn umgehen. Inhalte freigegebener Fenster gehen zur Verarbeitung an Anthropic. Nach der Installation einmal „desktop-waechter einrichten“ im Terminal ausführen.</p>
+    <p>Beta. This is an unofficial community project, not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</p>
+    <p xml:lang="de">Beta. Dies ist ein inoffizielles Community-Projekt, nicht von Anthropic. Claude ist eine Marke von Anthropic.</p>
+  </description>
+
+  <launchable type="desktop-id">bid.mordulab.DesktopWaechter.desktop</launchable>
+  <provides>
+    <binary>desktop-waechter</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/mordu646/desktop-waechter</url>
+  <url type="bugtracker">https://github.com/mordu646/desktop-waechter/issues</url>
+  <url type="help">https://wiki.mordulab.bid</url>
+  <url type="donation">https://buymeacoffee.com/mordu</url>
+  <url type="contribute">https://github.com/mordu646/desktop-waechter/blob/main/CONTRIBUTING.md</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Claude asks for permission to use an app</caption>
+      <caption xml:lang="de">Claude bittet um Erlaubnis für eine App</caption>
+      <image>https://raw.githubusercontent.com/mordu646/desktop-waechter/main/docs/screenshots/approval.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Emergency stop while an app is approved</caption>
+      <caption xml:lang="de">Not-Aus, während eine App freigegeben ist</caption>
+      <image>https://raw.githubusercontent.com/mordu646/desktop-waechter/main/docs/screenshots/main.png</image>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.3.0" date="2026-12-26">
+      <description>
+        <p>Warns before unknown apps, asks before switching to another workspace and reads elements of Flatpak apps.</p>
+        <p xml:lang="de">Warnt vor unbekannten Apps, fragt vor dem Wechsel der Arbeitsfläche und liest Elemente von Flatpak-Apps.</p>
+      </description>
+    </release>
+    <release version="0.2.4" date="2026-12-26">
+      <description>
+        <p>New app icon.</p>
+        <p xml:lang="de">Neues App-Symbol.</p>
+      </description>
+    </release>
+    <release version="0.2.3" date="2026-12-24">
+      <description>
+        <p>The info dialog opens in its own window.</p>
+        <p xml:lang="de">Der Info-Dialog öffnet sich in einem eigenen Fenster.</p>
+      </description>
+    </release>
+  </releases>
+</component>

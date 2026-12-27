@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install packages
+        run: sudo apt-get update -q && sudo apt-get install -yq appstream desktop-file-utils
+      - name: Run tests
+        run: /usr/bin/python3 tests/test_regeln.py
+      - name: Check menu entry and software center data
+        run: |
+          desktop-file-validate packaging/bid.mordulab.DesktopWaechter.desktop
+          appstreamcli validate --no-net packaging/bid.mordulab.DesktopWaechter.metainfo.xml

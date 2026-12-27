@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem / Sicherheitslücke
+    url: https://github.com/mordu646/desktop-waechter/security/policy
+    about: Please report it privately. / Bitte vertraulich melden.
+  - name: Wiki
+    url: https://wiki.mordulab.bid
+    about: Guides and help / Anleitungen und Hilfe

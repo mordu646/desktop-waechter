@@ -1,0 +1,72 @@
+name: Bug report / Fehler melden
+description: Something in Desktop-Wächter does not work / Etwas in Desktop-Wächter funktioniert nicht
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or German, both are fine. Please report security problems [privately](https://github.com/mordu646/desktop-waechter/security/policy) instead.
+
+        Danke fürs Melden! Gerne auf Deutsch oder Englisch. Sicherheitslücken bitte [vertraulich](https://github.com/mordu646/desktop-waechter/security/policy) melden.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? / Was ist passiert?"
+      description: "And what did you expect? / Und was hattest du erwartet?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can I reproduce it? / Wie kann ich es nachstellen?"
+      placeholder: "1. … 2. …"
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "Terminal: rpm -q desktop-waechter"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: "Fedora version / Fedora-Version"
+      description: "Terminal: cat /etc/fedora-release"
+      placeholder: "Fedora Linux 45 (Workstation Edition)"
+    validations:
+      required: true
+  - type: input
+    id: gnome
+    attributes:
+      label: "GNOME version / GNOME-Version"
+      description: "Terminal: gnome-shell --version"
+      placeholder: "GNOME Shell 51.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: "How did you install it? / Wie installiert?"
+      options:
+        - "COPR"
+        - "Built from source / Selbst gebaut"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: "Output of desktop-waechter doctor / Ausgabe von desktop-waechter doctor"
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: "Affected app / Betroffene App"
+      description: "The app Claude was supposed to use. / Die App, die Claude bedienen sollte."
+  - type: textarea
+    id: output
+    attributes:
+      label: "Terminal output / Terminal-Ausgabe"
+      description: "Remove private data first. / Bitte vorher private Daten entfernen."
+      render: text

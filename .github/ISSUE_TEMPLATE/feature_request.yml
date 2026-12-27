@@ -1,0 +1,14 @@
+name: Idea / Idee
+description: Suggest something for Desktop-Wächter / Etwas für Desktop-Wächter vorschlagen
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What would you like? / Was wünschst du dir?"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "What would it help you with? / Wobei würde es dir helfen?"

@@ -18,6 +18,7 @@ BuildRequires:  cargo >= 1.95
 BuildRequires:  rust >= 1.95
 BuildRequires:  gcc
 BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
 BuildRequires:  python3
 Requires:       python3
 Requires:       python3-gobject
@@ -63,9 +64,11 @@ install -d %{buildroot}%{_bindir}
 ln -s ../share/%{name}/desktop-waechter %{buildroot}%{_bindir}/desktop-waechter
 install -Dpm 0644 data/bid.mordulab.DesktopWaechter.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/bid.mordulab.DesktopWaechter.svg
 desktop-file-install --dir %{buildroot}%{_datadir}/applications packaging/bid.mordulab.DesktopWaechter.desktop
+install -Dpm 0644 packaging/bid.mordulab.DesktopWaechter.metainfo.xml %{buildroot}%{_metainfodir}/bid.mordulab.DesktopWaechter.metainfo.xml
 
 %check
 python3 tests/test_regeln.py
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/bid.mordulab.DesktopWaechter.metainfo.xml
 
 %files
 %license LICENSE packaging/LICENSE.computer-use-linux computer-use-linux-%{cul_version}/LICENSES.crates
@@ -74,6 +77,7 @@ python3 tests/test_regeln.py
 %{_datadir}/%{name}/
 %{_libexecdir}/%{name}/
 %{_datadir}/applications/bid.mordulab.DesktopWaechter.desktop
+%{_metainfodir}/bid.mordulab.DesktopWaechter.metainfo.xml
 %{_datadir}/icons/hicolor/scalable/apps/bid.mordulab.DesktopWaechter.svg
 %{_datadir}/gnome-shell/extensions/%{uuid}/
 %{_datadir}/gnome-shell/extensions/%{cul_uuid}/
