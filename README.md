@@ -8,7 +8,9 @@
 
 🇩🇪 [Deutsche Version](README.de.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/desktop-waechter/)
 
-[![Buy Me a Coffee](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
+[![Written in: Python](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/python-en.svg)](https://github.com/mordu646/desktop-waechter)
+[![License: MIT](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/mit-en.svg)](LICENSE)
+[![Buy Me a Coffee: mordu](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
 
 > **Beta. Unofficial community project**, not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
 > **It protects against accidents. It is not a sandbox.** Please read [what it does not do](#what-it-does-not-do) first.

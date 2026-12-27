@@ -8,7 +8,9 @@ Der **Desktop-Wächter** lässt Claude Code einzelne Apps auf dem GNOME-Desktop 
 
 🇬🇧 [English version](README.md) · 📖 [Wiki](https://wiki.mordulab.bid) · 📦 [COPR](https://copr.fedorainfracloud.org/coprs/mordu/desktop-waechter/)
 
-[![Buy Me a Coffee](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
+[![Geschrieben in: Python](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/python-de.svg)](https://github.com/mordu646/desktop-waechter)
+[![Lizenz: MIT](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/mit-de.svg)](LICENSE)
+[![Buy Me a Coffee: mordu](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
 
 > **Beta. Inoffizielles Community-Projekt**, nicht von Anthropic. Claude ist eine Marke von Anthropic.
 > **Der Wächter schützt vor Versehen. Er ist kein Käfig.** Lies bitte zuerst, [was er nicht kann](#was-er-nicht-kann).
